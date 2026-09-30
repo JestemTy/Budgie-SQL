@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+
+# Local transaction exports and databases
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+.ultimate_budget_modeller/
