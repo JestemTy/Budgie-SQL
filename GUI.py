@@ -28,11 +28,14 @@ from Functions import (
 	validate_expense,
 )
 
+#Create first window
+
 window = tk.Tk()
 window.title("Ultimate Budget Modeller")
 window.geometry("760x460")
 window.minsize(640, 400)
 
+#Set style details
 style = ttk.Style(window)
 if "clam" in style.theme_names():
 	style.theme_use("clam")
@@ -95,6 +98,7 @@ style.map(
 	foreground=[("selected", COLORS["foreground"])],
 )
 
+#Create window frame / add widgets
 welcome_frame = ttk.Frame(window, padding=(40, 36))
 welcome_frame.grid(sticky="nsew")
 window.rowconfigure(0, weight=1)
@@ -126,6 +130,7 @@ ttk.Label(
 	style="Quote.TLabel",
 ).grid(row=8, column=0, sticky="w", pady=(24, 0))
 
+# Import screen categories
 file_window = None
 dashboard_window = None
 column_mapping = {}
@@ -136,7 +141,7 @@ categories = (
 	"Date",
 )
 
-
+# Rejected rows window
 def review_rejected_rows(file_path, mapping, rejected_rows, imported_count):
 	review_window = tk.Toplevel(window)
 	review_window.title("Review rejected CSV rows")

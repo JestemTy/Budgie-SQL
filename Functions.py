@@ -270,10 +270,12 @@ def import_csv_data(
                 total_expense_cents INTEGER NOT NULL,
                 transaction_date TEXT NOT NULL,
                 category TEXT NOT NULL,
-                category_locked INTEGER NOT NULL DEFAULT 0
+                category_locked INTEGER NOT NULL DEFAULT 0,
+                UNIQUE (transaction_code)
             )
             """
         )
+        _ensure_unique_transaction_codes(connection)
         _ensure_category_lock_column(connection)
         connection.execute(
             """
@@ -842,6 +844,33 @@ def filter_transactions(transactions, query="", sort_column=None, descending=Fal
     return sorted(transactions, key=sort_key, reverse=descending)
 
 
+def _ensure_unique_transaction_codes(connection):
+    connection.execute(
+        """
+        DELETE FROM transactions
+        WHERE id IN (
+            SELECT t.id
+            FROM transactions t
+            INNER JOIN (
+                SELECT transaction_code, MIN(id) AS keep_id
+                FROM transactions
+                WHERE transaction_code IS NOT NULL AND transaction_code != ''
+                GROUP BY transaction_code
+                HAVING COUNT(*) > 1
+            ) duplicate_rows
+            ON t.transaction_code = duplicate_rows.transaction_code
+            WHERE t.id != duplicate_rows.keep_id
+        )
+        """
+    )
+    connection.execute(
+        """
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_transactions_transaction_code
+        ON transactions (transaction_code)
+        """
+    )
+
+
 def _refresh_unique_values(connection):
     connection.execute(
         """
@@ -887,6 +916,26 @@ def update_transaction(
     connection = sqlite3.connect(database_path)
     try:
         _ensure_category_lock_column(connection)
+        transaction_code = transaction_code.strip()
+        billing_address = billing_address.strip()
+        transaction_date = transaction_date.strip()
+        category = category.strip()
+
+        duplicate = connection.execute(
+            """
+            SELECT id
+            FROM transactions
+            WHERE transaction_code = ? AND id != ?
+            LIMIT 1
+            """,
+            (transaction_code, transaction_id),
+        ).fetchone()
+        if duplicate is not None:
+            raise ValueError(
+                f"A transaction with code '{transaction_code}' already exists. "
+                "Use a unique transaction ID when editing this record."
+            )
+
         cursor = connection.execute(
             """
             UPDATE transactions
@@ -895,11 +944,11 @@ def update_transaction(
             WHERE id = ?
             """,
             (
-                transaction_code.strip(),
-                billing_address.strip(),
+                transaction_code,
+                billing_address,
                 amount_cents,
-                transaction_date.strip(),
-                category.strip(),
+                transaction_date,
+                category,
                 int(category_locked),
                 transaction_id,
             ),
