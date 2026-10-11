@@ -320,7 +320,7 @@ def review_rejected_rows(file_path, mapping, rejected_rows, imported_count):
 	review_window.protocol("WM_DELETE_WINDOW", close_review)
 	review_window.grab_set()
 
-
+#Bank data mapping
 def select_bank_data():
 	global file_window
 
@@ -510,7 +510,7 @@ def draw_category_chart(canvas, values, empty_text="No report data available"):
 			font=("Segoe UI", 8),
 		)
 
-
+#Enter reporting dashboard
 def open_dashboard():
 	global dashboard_window
 
