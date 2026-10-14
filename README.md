@@ -1,6 +1,6 @@
-# Ultimate Budget Modeller
+# Budgie-SQL
 
-A work-in-progress desktop application for importing bank transactions and supporting personal budgeting.
+A work-in-progress desktop application for importing bank transactions and supporting personal budgeting with data only stored on a local sql
 
 ## Requirements
 
