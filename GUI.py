@@ -31,7 +31,7 @@ from Functions import (
 #Create first window
 
 window = tk.Tk()
-window.title("Ultimate Budget Modeller")
+window.title("Budgie-SQL")
 window.geometry("760x460")
 window.minsize(640, 400)
 
@@ -40,6 +40,7 @@ style = ttk.Style(window)
 if "clam" in style.theme_names():
 	style.theme_use("clam")
 
+#Adjust these to create your own theme
 COLORS = {
 	"background": "#f3f7f5",
 	"surface": "#ffffff",
@@ -104,7 +105,7 @@ welcome_frame.grid(sticky="nsew")
 window.rowconfigure(0, weight=1)
 window.columnconfigure(0, weight=1)
 
-ttk.Label(welcome_frame, text="Ultimate Budget Modeller", style="Title.TLabel").grid(
+ttk.Label(welcome_frame, text="Budgie-SQL", style="Title.TLabel").grid(
 	row=0, column=0, sticky="w"
 )
 ttk.Label(
