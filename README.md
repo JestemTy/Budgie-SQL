@@ -1,6 +1,8 @@
 # Budgie-SQL
 
-A work-in-progress desktop application for importing bank transactions and supporting personal budgeting with data only stored on a local sql
+A work-in-progress desktop application for importing bank transactions and supporting personal budgeting with data only stored on a local SQL. 
+
+This project started as a way to simplify my monthly budget management while I learn to code in Python.
 
 ## Requirements
 
