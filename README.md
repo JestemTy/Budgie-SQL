@@ -8,9 +8,10 @@ This project started as a way to simplify my monthly budget management while I l
   - Rebase code and GUI updates
 
 ## Requirements
+None if using the exe file. Just run the exe.
 
+otherwise
 - Python 3
-- Tkinter, included with most standard Python installations
 - SQLite, included in Python's standard library
 
 On some Linux distributions, Tkinter must be installed separately through the system package manager.
@@ -37,9 +38,13 @@ In **Transactions**, search visible record details or select a column heading to
 
 ## Data and Privacy
 
-Transaction data, categories, budget targets, and ignore flags are stored locally in `~/.ultimate_budget_modeller/budget_data.sqlite3` under the current user's home directory. The application processes CSV imports locally and does not upload the CSV or database. Corrections do not change the source CSV.
+Transaction data is stored in  `user/.ultimate_budget_modeller/budget_data.sqlite3`.
+The application processes CSV imports locally and does not upload the data to any external sites.
 
-Bank exports and the local database can contain sensitive personal and financial information. Do not commit bank CSV files, SQLite databases, or screenshots containing transaction data. The repository's `.gitignore` excludes common CSV exports, database files, and Python cache files.
+Bank exports and the local database can contain sensitive personal and financial information. 
+Do not commit bank CSV files, SQLite databases, or screenshots containing transaction data. 
+
+The repository's `.gitignore` excludes common CSV exports, database files, and Python cache files to prevent the accidental upload of sensitive information
 
 ## Project Files
 

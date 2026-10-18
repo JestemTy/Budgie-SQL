@@ -9,3 +9,7 @@ class main_functions:
         filetypes=[("CSV file", "*.csv"), ("All files", "*.*")] 
         )
         file_path.set(bankdata)
+
+
+class import_functions:
+    def import_CSV()

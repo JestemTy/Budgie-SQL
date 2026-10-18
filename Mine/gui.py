@@ -5,7 +5,7 @@ from functions import main_functions
 # Create landing page window
 root = tk.Tk()
 root.geometry('300x300')
-root.title = 'Budgie-SQL'
+root.wm_title = 'Budgie-SQL'
 
 # Landing page Widgets
 main = ttk.Frame(root)
@@ -22,7 +22,7 @@ file_path = tk.StringVar(value='No file selected')  # File path to pass to the b
 ttk.Label(main, textvariable=file_path).pack()
 ttk.Label(main, text='No column mapping applied').pack()
 
-bank_data_button = ttk.Button(main, text='Import bank csv', command=lambda: main_functions.select_bank_data(file_path))
+bank_data_button = ttk.Button(main, text='Import bank csv', command=lambda: main_functions.select_bank_data(file_path)) # Passes the file path back up to file_path
 bank_data_button.pack()
 ttk.Button(main, text='Open Budget Reports').pack()
 
