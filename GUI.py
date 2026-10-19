@@ -13,10 +13,11 @@ main.pack()
 ttk.Label(main, text='Budgie-SQL').pack()
 ttk.Label(main, text='Your budget organiser').pack()
 
-def dataimporter():
+def dataimporter(): # Import CSV data GUI
     importer = tk.Toplevel(root)
     importer.title('CSV Importer')
-    importer.geometry('500x300')
+    importer.geometry('300x300')
+    importer.grab_set()
 
     topbar = ttk.Frame(importer)
     topbar.pack(side='top')
@@ -32,10 +33,10 @@ def dataimporter():
     ttk.Label(importside, text='cat3').pack()
     ttk.Label(importside, text='cat4').pack()
 
-    ttk.Combobox(importend, text='cat1').pack()
-    ttk.Combobox(importend, text='cat1').pack()
-    ttk.Combobox(importend, text='cat1').pack()
-    ttk.Combobox(importend, text='cat1').pack()
+    ttk.Combobox(importend).pack()
+    ttk.Combobox(importend).pack()
+    ttk.Combobox(importend).pack()
+    ttk.Combobox(importend).pack()
 
 Sep1 = ttk.Separator(main)
 Sep1.pack(pady=22)
