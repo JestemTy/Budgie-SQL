@@ -1,4 +1,6 @@
 from tkinter import filedialog
+import sqlite3
+import pandas as pd
 
 class main_functions:
     @staticmethod
@@ -8,8 +10,16 @@ class main_functions:
         title="Select a file",
         filetypes=[("CSV file", "*.csv"), ("All files", "*.*")] 
         )
-        file_path.set(bankdata)
+        if not bankdata:
+            raise ValueError('Invalid data')
+        else:
+            file_path.set(bankdata)
+            main_functions.categorise_CSV(bankdata)
 
+    def categorise_CSV(bankdata): # sort csv data into SQL input
+        csvdata = pd.read_csv(bankdata)
+        return csvdata
 
-class import_functions:
-    def import_CSV()
+    def import_to_SQL(): # Create the SQL file and import unique transaction data
+        sqldb  = sqlite3.connect("TransactionsSQL.db")
+        
