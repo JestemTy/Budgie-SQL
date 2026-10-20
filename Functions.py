@@ -35,8 +35,59 @@ class main_functions:
         return csvheaders
     
     @staticmethod
-    def import_to_SQL(): # Create the SQL file and import unique transaction data
-        sqldb  = sqlite3.connect("TransactionsSQL.db")
+    def import_to_SQL(bankdata):
+        # Load the saved column mapping
+        mapping = main_functions.load_mapping()
+
+        # Read the bank CSV
+        csvdata = pd.read_csv(bankdata)
+
+        # Select and rename the mapped columns
+        csvdata = csvdata[list(mapping.values())]
+        csvdata = csvdata.rename(
+            columns={
+                csv_header: field
+                for field, csv_header in mapping.items()
+            }
+        )
+
+        with sqlite3.connect("TransactionsSQL.db") as sqldb:
+            # Create the table with a unique transaction code
+            sqldb.execute("""
+                CREATE TABLE IF NOT EXISTS Transactions (
+                    "Transaction Code" TEXT UNIQUE,
+                    "Transaction Date" TEXT,
+                    "Expense" REAL,
+                    "Billing Party" TEXT
+                )
+            """)
+
+            # Get transaction codes already in the database
+            existing_codes = pd.read_sql_query(
+                'SELECT "Transaction Code" FROM Transactions',
+                sqldb
+            )["Transaction Code"]
+
+            # Remove transactions already imported
+            csvdata = csvdata[
+                ~csvdata["Transaction Code"].astype(str).isin(
+                    existing_codes.astype(str)
+                )
+            ]
+
+            # Remove duplicate codes within the CSV itself
+            csvdata = csvdata.drop_duplicates(
+                subset=["Transaction Code"],
+                keep="first"
+            )
+
+            # Insert only new transactions
+            csvdata.to_sql(
+                "Transactions",
+                sqldb,
+                if_exists="append",
+                index=False
+            )
 
     @staticmethod
     def save_csv_mappings(mapping):
