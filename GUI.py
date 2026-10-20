@@ -31,6 +31,7 @@ def generate_gui():
 def dataimporter(): # Import CSV data GUI
     filepath = file_path.get()
     headers = main_functions.get_csvheaders(filepath)
+    saved_mapping = main_functions.load_mapping()
 
     importer = tk.Toplevel(root)
     importer.title('CSV Importer')
@@ -67,6 +68,18 @@ def dataimporter(): # Import CSV data GUI
         dropdown.pack(pady=2)
 
         dropdowns[field] = dropdown
+
+        # Restore the previously saved selection
+        saved_header = saved_mapping.get(field)
+        if saved_header in headers:
+            dropdown.set(saved_header)
+        dropdowns[field] = dropdown
+
+    ttk.Button(
+        importer,
+        text='Save mapping',
+        command=main_functions.save_csv_mappings
+    ).pack(side='bottom', pady=10)
 
 generate_gui()
 # Loop window (Otherwise it will not load)
