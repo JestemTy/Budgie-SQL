@@ -39,7 +39,7 @@ def dataimporter(): # Import CSV data GUI
     importer.grab_set()
 
     topbar = ttk.Frame(importer)
-    topbar.pack(side='top')
+    topbar.pack(fill='x',padx=10, pady=10)
     importside = ttk.Frame(importer)
     importside.pack(side='left')
     importend = ttk.Frame(importer)
@@ -75,10 +75,19 @@ def dataimporter(): # Import CSV data GUI
             dropdown.set(saved_header)
         dropdowns[field] = dropdown
 
+    def save_mapping():
+        mapping = {
+            field: dropdown.get()
+            for field, dropdown in dropdowns.items()
+        }
+
+        main_functions.save_csv_mappings(mapping)
+
     ttk.Button(
         importer,
         text='Save mapping',
-        command=main_functions.save_csv_mappings
+        command=save_mapping
+
     ).pack(side='bottom', pady=10)
 
 generate_gui()

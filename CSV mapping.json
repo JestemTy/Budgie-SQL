@@ -1,0 +1,6 @@
+{
+    "Transaction Code": "Transaction number",
+    "Transaction Date": "Transaction date",
+    "Expense": "Transaction amount (account currency)",
+    "Billing Party": "Counterparty's data"
+}
