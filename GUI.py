@@ -25,7 +25,7 @@ def generate_gui():
     bank_data_button = ttk.Button(buttons, text='Import bank csv', command=lambda: main_functions.select_bank_data(file_path)) # Passes the file path back up to file_path
     bank_data_button.pack()
     ttk.Button(buttons, text='Import CSV data', command=dataimporter).pack()
-    ttk.Button(buttons, text='Open Budget Reports').pack()
+    ttk.Button(buttons, text='Open Budget Reports', command=show_budget_reports).pack()
     ttk.Label(buttons, text='Safe, Local and Open Source').pack()
 
 def dataimporter(): # Import CSV data GUI
@@ -86,6 +86,73 @@ def dataimporter(): # Import CSV data GUI
     ttk.Button(importer, text='Save mapping', command=save_mapping).pack(side='bottom', pady=10)
     ttk.Button(importer, text='Append SQL', command=main_functions.import_to_SQL(file_path.get())).pack(side='bottom')
 
+
+
+
+def show_budget_reports():
+    columns, rows = main_functions.get_sql_data()
+
+    report = tk.Toplevel(root)
+    report.title('Budget Reports')
+    report.geometry('800x450')
+
+    # Create the tab control
+    tabs = ttk.Notebook(report)
+    tabs.pack(fill='both', expand=True, padx=10, pady=10)
+
+    # Transactions tab
+    transactions_tab = ttk.Frame(tabs)
+    tabs.add(transactions_tab, text='Transactions')
+
+    table_frame = ttk.Frame(transactions_tab)
+    table_frame.pack(fill='both', expand=True)
+
+    vertical_scroll = ttk.Scrollbar(
+        table_frame, orient='vertical'
+    )
+    horizontal_scroll = ttk.Scrollbar(
+        table_frame, orient='horizontal'
+    )
+
+    table = ttk.Treeview(
+        table_frame,
+        columns=columns,
+        show='headings',
+        yscrollcommand=vertical_scroll.set,
+        xscrollcommand=horizontal_scroll.set
+    )
+
+    vertical_scroll.config(command=table.yview)
+    horizontal_scroll.config(command=table.xview)
+
+    vertical_scroll.pack(side='right', fill='y')
+    horizontal_scroll.pack(side='bottom', fill='x')
+    table.pack(fill='both', expand=True)
+
+    for column in columns:
+        table.heading(column, text=column)
+        table.column(column, width=150, minwidth=100)
+
+    for row in rows:
+        table.insert('', 'end', values=row)
+
+    # Categories tab
+    categories_tab = ttk.Frame(tabs)
+    tabs.add(categories_tab, text='Categories')
+
+    ttk.Label(
+        categories_tab,
+        text='Category management'
+    ).pack(pady=20)
+
+    ttk.Label(
+        categories_tab,
+        text='Category assignment will go here.'
+    ).pack()
+
+
 generate_gui()
+
+
 # Loop window (Otherwise it will not load)
 tk.mainloop()

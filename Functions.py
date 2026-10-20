@@ -58,7 +58,8 @@ class main_functions:
                     "Transaction Code" TEXT UNIQUE,
                     "Transaction Date" TEXT,
                     "Expense" REAL,
-                    "Billing Party" TEXT
+                    "Billing Party" TEXT,
+                    "Category" TEXT
                 )
             """)
 
@@ -104,3 +105,15 @@ class main_functions:
             main_functions.mapping_file, "r", encoding="utf-8"
         ) as f:
             return json.load(f)
+
+    
+    @staticmethod
+    def get_sql_data():
+        with sqlite3.connect("TransactionsSQL.db") as sqldb:
+            cursor = sqldb.execute(
+                'SELECT * FROM Transactions'
+            )
+            columns = [description[0] for description in cursor.description]
+            rows = cursor.fetchall()
+
+        return columns, rows
