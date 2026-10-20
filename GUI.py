@@ -17,7 +17,7 @@ def generate_gui():
     ttk.Label(main, text='Your budget organiser').pack()
     Sep1 = ttk.Separator(main)
     Sep1.pack(pady=22)
-    ttk.Label(main, text='Import Bank Data').pack()
+    ttk.Label(main, text='Import Bank Data').pack()   
     ttk.Label(main, textvariable=file_path).pack()
     ttk.Label(main, text='No column mapping applied').pack()
     buttons = ttk.Frame(root)
@@ -140,19 +140,10 @@ def show_budget_reports():
     categories_tab = ttk.Frame(tabs)
     tabs.add(categories_tab, text='Categories')
 
-    ttk.Label(
-        categories_tab,
-        text='Category management'
-    ).pack(pady=20)
-
-    ttk.Label(
-        categories_tab,
-        text='Category assignment will go here.'
-    ).pack()
-
+    ttk.Label(categories_tab,text='Category management').pack(pady=20)
+    ttk.Label(categories_tab,text='Category assignment will go here.').pack()
 
 generate_gui()
-
 
 # Loop window (Otherwise it will not load)
 tk.mainloop()
