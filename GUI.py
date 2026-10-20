@@ -83,12 +83,8 @@ def dataimporter(): # Import CSV data GUI
 
         main_functions.save_csv_mappings(mapping)
 
-    ttk.Button(
-        importer,
-        text='Save mapping',
-        command=save_mapping
-
-    ).pack(side='bottom', pady=10)
+    ttk.Button(importer, text='Save mapping', command=save_mapping).pack(side='bottom', pady=10)
+    ttk.Button(importer, text='Append SQL', command=main_functions.import_to_SQL(file_path.get())).pack(side='bottom')
 
 generate_gui()
 # Loop window (Otherwise it will not load)
