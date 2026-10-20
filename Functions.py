@@ -16,10 +16,20 @@ class main_functions:
             file_path.set(bankdata)
             main_functions.categorise_CSV(bankdata)
 
+    @staticmethod
     def categorise_CSV(bankdata): # sort csv data into SQL input
         csvdata = pd.read_csv(bankdata)
+        csvheaders = csvdata.columns.tolist()
         return csvdata
-
+    
+    @staticmethod
+    def get_csvheaders(bankdata): # sort csv data into SQL input
+        csvdata = pd.read_csv(bankdata, nrows=0)
+        csvheaders = csvdata.columns.tolist()
+        print(csvheaders)
+        print(type(csvheaders))
+        return csvheaders
+    
+    @staticmethod
     def import_to_SQL(): # Create the SQL file and import unique transaction data
         sqldb  = sqlite3.connect("TransactionsSQL.db")
-        

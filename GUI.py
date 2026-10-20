@@ -7,13 +7,31 @@ root = tk.Tk()
 root.geometry('300x300')
 root.wm_title = 'Budgie-SQL'
 
-# Landing page Widgets
-main = ttk.Frame(root)
-main.pack()
-ttk.Label(main, text='Budgie-SQL').pack()
-ttk.Label(main, text='Your budget organiser').pack()
+file_path = tk.StringVar(value='No file selected')  # File path to pass to the below label
+
+def generate_gui():
+    # Landing page Widgets
+    main = ttk.Frame(root)
+    main.pack()
+    ttk.Label(main, text='Budgie-SQL').pack()
+    ttk.Label(main, text='Your budget organiser').pack()
+    Sep1 = ttk.Separator(main)
+    Sep1.pack(pady=22)
+    ttk.Label(main, text='Import Bank Data').pack()
+    ttk.Label(main, textvariable=file_path).pack()
+    ttk.Label(main, text='No column mapping applied').pack()
+    buttons = ttk.Frame(root)
+    buttons.pack()
+    bank_data_button = ttk.Button(buttons, text='Import bank csv', command=lambda: main_functions.select_bank_data(file_path)) # Passes the file path back up to file_path
+    bank_data_button.pack()
+    ttk.Button(buttons, text='Import CSV data', command=dataimporter).pack()
+    ttk.Button(buttons, text='Open Budget Reports').pack()
+    ttk.Label(buttons, text='Safe, Local and Open Source').pack()
 
 def dataimporter(): # Import CSV data GUI
+    filepath = file_path.get()
+    headers = main_functions.get_csvheaders(filepath)
+
     importer = tk.Toplevel(root)
     importer.title('CSV Importer')
     importer.geometry('300x300')
@@ -28,33 +46,28 @@ def dataimporter(): # Import CSV data GUI
 
     ttk.Label(topbar, text='Please define your dataset').pack()
 
-    ttk.Label(importside, text='cat1').pack()
-    ttk.Label(importside, text='cat2').pack()
-    ttk.Label(importside, text='cat3').pack()
-    ttk.Label(importside, text='cat4').pack()
+    fields = [
+        'Transaction Code',
+        'Transaction Date',
+        'Expense',
+        'Billing Party'
+    ]
 
-    ttk.Combobox(importend).pack()
-    ttk.Combobox(importend).pack()
-    ttk.Combobox(importend).pack()
-    ttk.Combobox(importend).pack()
+    dropdowns = {}
 
-Sep1 = ttk.Separator(main)
-Sep1.pack(pady=22)
+    for field in fields:
+        ttk.Label(importside, text=field).pack(anchor='w')
 
-ttk.Label(main, text='Import Bank Data').pack()
+        dropdown = ttk.Combobox(
+            importend,
+            values=headers,
+            state='readonly',
+            width=20
+        )
+        dropdown.pack(pady=2)
 
-file_path = tk.StringVar(value='No file selected')  # File path to pass to the below label
+        dropdowns[field] = dropdown
 
-ttk.Label(main, textvariable=file_path).pack()
-ttk.Label(main, text='No column mapping applied').pack()
-
-bank_data_button = ttk.Button(main, text='Import bank csv', command=lambda: main_functions.select_bank_data(file_path)) # Passes the file path back up to file_path
-bank_data_button.pack()
-ttk.Button(main, text='Import CSV data', command=dataimporter).pack()
-ttk.Button(main, text='Open Budget Reports').pack()
-
-ttk.Label(main, text='Safe, Local and Open Source').pack()
-
-
+generate_gui()
 # Loop window (Otherwise it will not load)
 tk.mainloop()
