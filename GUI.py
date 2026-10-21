@@ -136,12 +136,19 @@ def show_budget_reports():
     for row in rows:
         table.insert('', 'end', values=row)
 
-    # Categories tab
+    # Report by categories tab
     categories_tab = ttk.Frame(tabs)
     tabs.add(categories_tab, text='Categories')
 
     ttk.Label(categories_tab,text='Category management').pack(pady=20)
     ttk.Label(categories_tab,text='Category assignment will go here.').pack()
+
+    # Projected expenses tab
+    projected = ttk.Frame(tabs)
+    tabs.add(projected, text='projected')
+
+    ttk.Label(projected,text='Category management').pack(pady=20)
+    ttk.Label(projected,text='Category assignment will go here.').pack()
 
 generate_gui()
 
