@@ -5,6 +5,7 @@ This project started as a way to simplify my monthly budget management while I l
 # Status
 -POC app completed
   - Rebase code and GUI updates
+  - Improve tables and reporting
 
 ## Requirements
 None if using the exe file. Just run the exe.
