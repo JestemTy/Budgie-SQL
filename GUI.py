@@ -1,6 +1,9 @@
 import tkinter as tk
 from tkinter import ttk
 from functions import main_functions
+import pandas as pd
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
+from matplotlib.figure import Figure
 
 # Create landing page window
 root = tk.Tk()
@@ -140,8 +143,22 @@ def show_budget_reports():
     categories_tab = ttk.Frame(tabs)
     tabs.add(categories_tab, text='Categories')
 
-    ttk.Label(categories_tab,text='Category management').pack(pady=20)
-    ttk.Label(categories_tab,text='Category assignment will go here.').pack()
+    controls = ttk.Frame(categories_tab)
+    controls.pack()
+
+    ttk.Label(controls, text="From (DD-MM-YYYY)").pack()
+    start_date = ttk.Entry(controls)
+    start_date.pack()
+
+    ttk.Label(controls, text="To (DD-MM-YYYY)").pack()
+    end_date = ttk.Entry(controls)
+    end_date.pack()
+
+    ## Display bar chart of expense via categories ##
+    #################################################
+
+
+
 
     # Projected expenses tab
     projected = ttk.Frame(tabs)
