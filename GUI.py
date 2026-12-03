@@ -89,9 +89,6 @@ def dataimporter(): # Import CSV data GUI
     ttk.Button(importer, text='Save mapping', command=save_mapping).pack(side='bottom', pady=10)
     ttk.Button(importer, text='Append SQL', command=main_functions.import_to_SQL(file_path.get())).pack(side='bottom')
 
-
-
-
 def show_budget_reports():
     columns, rows = main_functions.get_sql_data()
 

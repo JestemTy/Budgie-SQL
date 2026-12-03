@@ -106,7 +106,6 @@ class main_functions:
         ) as f:
             return json.load(f)
 
-    
     @staticmethod
     def get_sql_data():
         with sqlite3.connect("TransactionsSQL.db") as sqldb:
