@@ -8,7 +8,7 @@ This project started as a way to simplify my monthly budget management while I l
 * Data is being read and displayed correctly as transactions in the budget reporting suite.
 
 ## Requirements
-None if using the exe file. Just run the exe.
+~~None if using the exe file. Just run the exe.~~
 
 otherwise
 - Python 3 it below prepackaged libaries
