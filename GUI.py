@@ -149,6 +149,8 @@ def show_budget_reports():
             #category_entry.get()
         #)
 
+    table.bind("<Double-1>", lambda event: edit_selected_transaction())
+
     for column in columns:
         table.heading(column, text=column)
         table.column(column, width=150, minwidth=100)
