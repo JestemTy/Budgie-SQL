@@ -147,7 +147,7 @@ def show_budget_reports():
 
         trans_edit = ttk.Frame(root)
         trans_edit.pack()
-        tkk.Label(trans_edit, text="Editing transaction").pack()
+        ttk.Label(trans_edit, text="Editing transaction").pack()
 
     # Open an edit form, then on Save:
         #main_functions.update_transaction(
