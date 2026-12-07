@@ -138,10 +138,16 @@ def show_budget_reports():
         code_index = columns.index("Transaction Code")
         transaction_code = values[code_index]
 
+        ### Transaction Update Gui ###
+        ##############################
+
         Transaction_Edit = tk.Toplevel(root)
         Transaction_Edit.title('Transaction Edit')
         Transaction_Edit.geometry('800x450')
-        
+
+        trans_edit = ttk.Frame(root)
+        trans_edit.pack()
+        tkk.Label(trans_edit, text="Editing transaction").pack()
 
     # Open an edit form, then on Save:
         #main_functions.update_transaction(
