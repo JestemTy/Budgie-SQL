@@ -141,6 +141,7 @@ def show_budget_reports():
         Transaction_Edit = tk.Toplevel(root)
         Transaction_Edit.title('Transaction Edit')
         Transaction_Edit.geometry('800x450')
+        
 
     # Open an edit form, then on Save:
         #main_functions.update_transaction(
