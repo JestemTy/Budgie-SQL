@@ -128,6 +128,22 @@ def show_budget_reports():
     vertical_scroll.pack(side='right', fill='y')
     horizontal_scroll.pack(side='bottom', fill='x')
     table.pack(fill='both', expand=True)
+    
+    def edit_selected_transaction():
+        selected = table.selection()
+        if not selected:
+            return
+
+        values = table.item(selected[0], "values")
+        code_index = columns.index("Transaction Code")
+        transaction_code = values[code_index]
+
+    # Open an edit form, then on Save:
+        main_functions.update_transaction(
+            transaction_code,
+            expense_entry.get(),
+            category_entry.get()
+        )
 
     for column in columns:
         table.heading(column, text=column)

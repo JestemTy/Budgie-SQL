@@ -116,3 +116,12 @@ class main_functions:
             rows = cursor.fetchall()
 
         return columns, rows
+    
+    @staticmethod
+    def update_transaction(transaction_code, expense, category):
+        with sqlite3.connect("TransactionsSQL.db") as sqldb:
+            sqldb.execute(
+                'UPDATE Transactions SET "Expense" = ?, "Category" = ? '
+                'WHERE "Transaction Code" = ?',
+                (expense, category, transaction_code)
+            )
