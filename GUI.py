@@ -145,7 +145,7 @@ def show_budget_reports():
         Transaction_Edit.title('Transaction Edit')
         Transaction_Edit.geometry('800x450')
 
-        trans_edit = ttk.Frame(root)
+        trans_edit = ttk.Frame(Transaction_Edit)
         trans_edit.pack()
         ttk.Label(trans_edit, text="Editing transaction").pack()
         category_set = ttk.Entry(trans_edit)
