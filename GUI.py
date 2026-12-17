@@ -151,7 +151,7 @@ def show_budget_reports():
         category_set = ttk.Entry(trans_edit)
         category_set.pack()
 
-        ttk.Button(trans_edit,text = "Apply Changes")
+        ttk.Button(trans_edit,text = "Apply Changes").pack()
 
     table.bind("<Double-1>", lambda event: edit_selected_transaction())
 
